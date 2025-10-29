@@ -1,21 +1,21 @@
 package longestSubstringWithoutRepeatingCharacters;
 
 public class LongestSubstringWithoutRepeatingCharacters {
-    public int lengthOfLongestSubstring(String input) {
+    public int lengthOfLongestSubstring(String s) {
 
         int max = 0;
         StringBuilder current;
 
-        for (int i = 0; i < input.length(); i++) {
+        for (int i = 0; i < s.length(); i++) {
             int currentSubstringLength = 1;
-            current = new StringBuilder(String.valueOf(input.charAt(i)));
+            current = new StringBuilder(String.valueOf(s.charAt(i)));
 
-            for (int x = i + 1; x < input.length(); x++) {
-                if (current.toString().contains(String.valueOf(input.charAt(x)))) {
+            for (int x = i + 1; x < s.length(); x++) {
+                if (current.toString().contains(String.valueOf(s.charAt(x)))) {
                     break;
                 }
 
-                current.append(input.charAt(x));
+                current.append(s.charAt(x));
                 currentSubstringLength++;
             }
 
